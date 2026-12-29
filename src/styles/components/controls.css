@@ -1,0 +1,2 @@
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--brass);transform-origin:0 50%;z-index:70}
+.to-top{position:fixed;right:1rem;bottom:1rem;z-index:40;width:48px;height:48px;display:grid;place-items:center;background:var(--red);color:var(--silver);border:2px solid var(--silver);cursor:pointer}
