@@ -1,18 +1,25 @@
 import { useLayoutEffect } from 'react';
 import '../../styles/pages/scrollReveal.css';
 
+// Cards appear one after another; their contents follow inside each card.
+const CARDS = '.hof-card, .deity-card, .sd-grid > li, .em article, .stp-row, .price-list li, .bank > div';
+
 const TARGETS = [
-  // cards and rows
-  '.hof-card', '.deity-card', '.sd-grid > li', '.em article', '.stp-row', '.price-list li', '.bank > div',
-  // contents: image / icon first, then text
-  'img', 'video', '.hof-icon', '.em-icon', 'h1', 'h2', 'h3', 'h4', 'p', '.notes li', '.plain li', '.btn',
+  CARDS,
+  'img', 'video', 'figure figcaption', '.hof-icon', '.em-icon',
+  'h1', 'h2', 'h3', 'h4', 'p', 'dt', 'dd', 'blockquote', '.notes li', '.plain li', '.btn',
 ].join(',');
 
 // These already have their own animation.
 const SKIP = '.leaf, .devotee-list, [role="dialog"]';
 
-const STEP = 130; // ms between items
-const MAX_DELAY = 1400;
+// Images come in from these sides in turn.
+const SIDES = ['left', 'top', 'right', 'bottom'];
+
+const TEXT_STEP = 180; // ms between text lines
+const CARD_STEP = 350; // ms between cards
+const PART_STEP = 150; // ms between image, heading and price inside a card
+const MAX_DELAY = 2400;
 
 export default function ScrollReveal({ rootId = 'main' }) {
   useLayoutEffect(() => {
@@ -21,6 +28,7 @@ export default function ScrollReveal({ rootId = 'main' }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const seen = new WeakSet();
+    let side = 0;
 
     const finish = (e) => {
       const el = e.target;
@@ -30,21 +38,39 @@ export default function ScrollReveal({ rootId = 'main' }) {
     };
 
     const io = new IntersectionObserver((entries) => {
-      entries
+      const batch = entries
         .filter((e) => e.isIntersecting)
         .map((e) => e.target)
-        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-        .forEach((el, i) => {
-          el.style.setProperty('--rv-delay', `${Math.min(i * STEP, MAX_DELAY)}ms`);
-          el.dataset.rv = 'in';
-          io.unobserve(el);
-        });
-    }, { rootMargin: '0px 0px -5% 0px' });
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+
+      const cards = new Map(); // card -> { start, parts }
+      let next = 0;
+      batch.forEach((el) => {
+        const card = el.closest(CARDS);
+        let delay;
+        if (card && cards.has(card)) {
+          const info = cards.get(card);
+          info.parts += 1;
+          delay = info.start + info.parts * PART_STEP;
+        } else {
+          delay = next;
+          if (card) cards.set(card, { start: delay, parts: 0 });
+          next += card ? CARD_STEP : TEXT_STEP;
+        }
+        el.style.setProperty('--rv-delay', `${Math.min(delay, MAX_DELAY)}ms`);
+        el.dataset.rv = 'in';
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
 
     const scan = () => {
       root.querySelectorAll(TARGETS).forEach((el) => {
         if (seen.has(el) || el.closest(SKIP)) return;
         seen.add(el);
+        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') {
+          el.dataset.rvSide = SIDES[side % SIDES.length];
+          side += 1;
+        }
         el.dataset.rv = 'wait';
         io.observe(el);
       });
