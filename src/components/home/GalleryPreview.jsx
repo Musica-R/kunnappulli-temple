@@ -11,8 +11,8 @@ export default function GalleryPreview() {
     <section className="gmos-sec">
       <FadeIn className="gmos-head"><h2>{t('gallery.title')}</h2><p>{t('gallery.intro')}</p></FadeIn>
       <div className="gmos">
-        {galleryItems.slice(0, 5).map((it, i) => (
-          <ImageReveal key={it.id} className={'gmos-i g' + i}><Link to="/gallery"><ImageOrPlaceholder item={it} /><span className="cap">{t('gallery.captions.' + it.id)}</span></Link></ImageReveal>
+        {galleryItems.slice(0, 4).map((it, i) => (
+          <ImageReveal key={it.id} className={'gmos-i g' + i}><Link to="/gallery"><ImageOrPlaceholder item={it} /></Link></ImageReveal>
         ))}
       </div>
       <p className="gmos-cta"><Link className="btn btn-red" to="/gallery">{t('gallery.viewAll')}</Link></p>

@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import SloganEyebrow from '../components/common/SloganEyebrow';
 import { useLanguage } from '../hooks/useLanguage';
 import { galleryItems } from '../data/galleryData';
 import ImageOrPlaceholder from '../components/gallery/ImageOrPlaceholder';
 import GalleryGrid from '../components/gallery/GalleryGrid';
+import StoriesPreserved from '../components/gallery/StoriesPreserved';
 import { templeData } from '../data/templeData';
+import tem from "../assets/images/tem1.webp"
 
 function FestivalJourney({ t, tr }) {
   const [active, setActive] = useState(0);
@@ -30,18 +33,15 @@ function FestivalJourney({ t, tr }) {
 export default function Gallery() {
   const { t, lang } = useLanguage();
   const tr = (en, ml) => (lang === 'ml' ? ml : en);
-  const chapters = [
-    { image: '/images/temple-hero.webp', title: tr('Sacred Architecture', 'ക്ഷേത്ര വാസ്തുവിദ്യ'), note: tr('The temple’s built spaces, details and surroundings.', 'ക്ഷേത്ര നിർമ്മിതികളും പരിസരവും.') },
-    { image: '/images/main-deity.webp', title: tr('Devotional Moments', 'ഭക്തിനിമിഷങ്ങൾ'), note: tr('A closer look at the sacred presence at the heart of worship.', 'ആരാധനയുടെ കേന്ദ്രമായ ദേവീസാന്നിധ്യം.') },
-    { image: galleryItems.find((item) => item.id === 'p64').src, title: tr('Living Traditions', 'ജീവിക്കുന്ന പാരമ്പര്യം'), note: tr('Objects and customs that carry devotional memory forward.', 'ഭക്തിസ്മരണ നിലനിർത്തുന്ന ആചാരങ്ങൾ.') },
-  ];
   return (<><Helmet><title>{t('gallery.title')} · {t('common.templeName')}</title><meta name="description" content={t('gallery.intro')} /></Helmet>
-    <section className="gal-intro"><div className="gal-intro-inner"><div className="gal-intro-copy"><span className="gal-kicker">{tr('Our visual journey', 'ദൃശ്യയാത്ര')}</span><h1>{tr('Glimpses of Divine Heritage', 'ദിവ്യ പൈതൃകത്തിന്റെ കാഴ്ചകൾ')}</h1><p>{tr('Explore the sacred spaces, devotional moments and traditions of our temple.', 'നമ്മുടെ ക്ഷേത്രത്തിലെ പുണ്യസ്ഥലങ്ങളും പാരമ്പര്യങ്ങളും കാണാം.')}</p><span className="gal-curated"><i /> {tr('Three curated exhibitions', 'മൂന്ന് പ്രദർശനങ്ങൾ')} <i /></span></div><div className="gal-intro-image"><img src={templeData.heroImage} alt={t('common.templeName')} /></div></div></section>
+    <section className="page-head ph ph-gallery"><SloganEyebrow /><h1>{t('gallery.title')}</h1><p>{tr('Explore the sacred spaces, devotional moments and traditions of our temple.', 'നമ്മുടെ ക്ഷേത്രത്തിലെ പുണ്യസ്ഥലങ്ങളും പാരമ്പര്യങ്ങളും കാണാം.')}</p></section>
     <section className="gal-collection"><GalleryGrid /></section>
     <FestivalJourney t={t} tr={tr} />
-    <section className="gal-monograph"><div className="gal-monograph-inner"><header className="gal-section-head"><span className="gal-kicker">{tr('Exhibition III · Heritage monograph', 'പ്രദർശനം 3')}</span><h2>{tr('Stories Preserved Through Time', 'കാലം കാത്ത കഥകൾ')}</h2><p>{tr('Explore the visual details, devotional spaces and traditions represented in the gallery.', 'ചിത്രശാലയിലെ ദൃശ്യങ്ങളും പാരമ്പര്യങ്ങളും അടുത്തറിയാം.')}</p></header>
-      <div className="gal-chapters">{chapters.map((chapter, index) => <article className={'gal-chapter c' + index} key={chapter.title}><img src={chapter.image} alt={chapter.title} loading="lazy" /><div><span className="gal-kicker">{tr('Chapter', 'അധ്യായം')} {String(index + 1).padStart(2, '0')}</span><h3>{chapter.title}</h3><p>{chapter.note}</p></div></article>)}</div>
-    </div></section>
-    <section className="gal-preserve"><div className="gal-preserve-inner"><div><span className="gal-kicker">{tr('Sacred continuity', 'പുണ്യ തുടർച്ച')}</span><h2>{tr('A Heritage Worth Preserving', 'കാത്തുസൂക്ഷിക്കേണ്ട പൈതൃകം')}</h2><p>{tr('Every photograph offers a glimpse of the temple and its devotional life.', 'ഓരോ ചിത്രവും ക്ഷേത്രജീവിതത്തിന്റെ ഒരു നേർക്കാഴ്ചയാണ്.')}</p><Link to="/contact">{tr('Contact the temple office', 'ക്ഷേത്ര ഓഫീസുമായി ബന്ധപ്പെടുക')} <ArrowUpRight size={17} /></Link></div><img src={templeData.heroImage} alt={t('common.templeName')} loading="lazy" /></div></section>
+    <StoriesPreserved />
+    <section className="gal-preserve">
+      <div className="gal-preserve-inner"><div><span className="gal-kicker">{tr('Sacred continuity', 'പുണ്യ തുടർച്ച')}</span>
+        <h2>{tr('A Heritage Worth Preserving', 'കാത്തുസൂക്ഷിക്കേണ്ട പൈതൃകം')}</h2>
+        <p>{tr('Every photograph offers a glimpse of the temple and its devotional life.', 'ഓരോ ചിത്രവും ക്ഷേത്രജീവിതത്തിന്റെ ഒരു നേർക്കാഴ്ചയാണ്.')}</p><Link to="/contact">{tr('Contact the temple office', 'ക്ഷേത്ര ഓഫീസുമായി ബന്ധപ്പെടുക')} <ArrowUpRight size={17} /></Link></div>
+        <img src={tem} alt={t('common.templeName')} loading="lazy" /></div></section>
   </>);
 }

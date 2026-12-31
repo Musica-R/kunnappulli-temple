@@ -1,33 +1,40 @@
 // Source: the temple's printed pamphlets. Edit here; each field has { en, ml }.
 export const historySections = [
-  { id: 'place', image: '/images/temple-hero.webp',
+  {
+    id: 'place', image: '/images/temple-hero.webp',
     title: { en: 'The Temple and Its People', ml: 'ക്ഷേത്രവും നാടും' },
-    body: { en: 'Ezhakkad Thiru Kunnappullikkavu is an old Devi temple of Palakkad district, about 16 km from Palakkad town on the Palakkad–Cherpulassery state road, in Mundur panchayat. It is a people\'s temple: its worship and upkeep rest on the devotion and cooperation of thousands of families, across caste and creed, living in the villages between the Kalladikkodan and Muppuri hills. The Bhagavathy has no separate lands or properties of her own.',
-      ml: 'പാലക്കാട് ജില്ലയിലെ പഴക്കമേറിയ ദേവീക്ഷേത്രമാണ് എഴക്കാട് തിരു:കുന്നപ്പുള്ളിക്കാവ്. പാലക്കാട്–ചെർപ്പുളശ്ശേരി സംസ്ഥാനപാതയിൽ പാലക്കാട് പട്ടണത്തിൽ നിന്ന് ഏകദേശം 16 കിലോമീറ്റർ അകലെ മുണ്ടൂർ പഞ്ചായത്തിലാണ് ഇത്. ജാതിമത ഭേദമില്ലാതെ കല്ലടിക്കോടൻ മലയ്ക്കും മുപ്പൂരി മലകൾക്കും ഇടയിലെ ദേശങ്ങളിലെ ആയിരക്കണക്കിന് ജനങ്ങളുടെ സഹകരണത്തിലും ആരാധനയിലും നിലനിൽക്കുന്ന ഒരു ജനകീയ ക്ഷേത്രമാണിത്.' } },
-  { id: 'legend',
+    body: {
+      en: 'Ezhakkad Thiru Kunnappullikkavu is an old Devi temple of Palakkad district, about 16 km from Palakkad town on the Palakkad–Cherpulassery state road, in Mundur panchayat. It is a people\'s temple: its worship and upkeep rest on the devotion and cooperation of thousands of families, across caste and creed, living in the villages between the Kalladikkodan and Muchiri hills. The Bhagavathy has no separate lands or properties of her own.',
+      ml: 'പാലക്കാട് ജില്ലയിലെ പഴക്കമേറിയ ദേവീക്ഷേത്രമാണ് എഴക്കാട് തിരു:കുന്നപ്പുള്ളിക്കാവ്. പാലക്കാട്–ചെർപ്പുളശ്ശേരി സംസ്ഥാനപാതയിൽ പാലക്കാട് പട്ടണത്തിൽ നിന്ന് ഏകദേശം 16 കിലോമീറ്റർ അകലെ മുണ്ടൂർ പഞ്ചായത്തിലാണ് ഇത്. ജാതിമത ഭേദമില്ലാതെ കല്ലടിക്കോടൻ മലയ്ക്കും മുച്ചീരി മലകൾക്കും ഇടയിലെ ദേശങ്ങളിലെ ആയിരക്കണക്കിന് ജനങ്ങളുടെ സഹകരണത്തിലും ആരാധനയിലും നിലനിൽക്കുന്ന ഒരു ജനകീയ ക്ഷേത്രമാണിത്.'
+    }
+  },
+  {
+    id: 'legend',
     title: { en: 'The Legend of the Three Sisters', ml: 'മൂന്ന് സഹോദരിമാരുടെ ഐതിഹ്യം' },
-    body: { en: 'According to a legend widely told about the temple\'s origin, Adiparashakthi appeared as three sisters in the Kanjikkulam area of Ezhakkad and visited the home of a devout family. The eldest is worshipped as Kunnappulli Amma at Ezhakkad, the second as Mancheri Bhagavathy, and the third as Sathram Kavil Bhagavathy at Kanjikkulam. Kongattu Nair and the villagers are said to have consecrated and worshipped the Goddess.',
-      ml: 'ഈ ക്ഷേത്രോൽപ്പത്തിയെപ്പറ്റി പ്രചാരത്തിലുള്ള ഐതിഹ്യമനുസരിച്ച്, ആദിപരാശക്തി മൂന്ന് സഹോദരിമാരുടെ രൂപത്തിൽ എഴക്കാട് ദേശത്തെ കാഞ്ഞിക്കുളത്ത് ഒരു ഭക്തകുടുംബത്തിൽ എഴുന്നള്ളി. ജ്യേഷ്ഠത്തി എഴക്കാട് കുന്നപ്പുള്ളി അമ്മയായും, രണ്ടാമത്തെ സഹോദരി മാഞ്ചേരി ഭഗവതിയായും, മൂന്നാമത്തെ സഹോദരി കാഞ്ഞിക്കുളത്ത് സത്രം കാവിൽ ഭഗവതിയായും വാഴുന്നു. കോങ്ങാട്ട് നായരും നാട്ടുകാരും ചേർന്ന് ദേവിയെ പ്രതിഷ്ഠിച്ച് ആരാധിച്ചു എന്നാണ് വിശ്വാസം.' } },
-  { id: 'kummati', image: '/images/main-deity.webp',
-    title: { en: 'The Story of Kummati', ml: 'കുമ്മാട്ടിയുടെ കഥ' },
-    body: { en: 'The temple tells of the Mother\'s compassion: when an epidemic of smallpox afflicted the villagers\' children, Kunnappulli Amma protected them. Once the disease was gone, the villagers came to the temple and cooked payasam with their own hands to feed the Goddess. That day came to be celebrated as Kummati, and devotees still cook payasam on Kummati day.',
-      ml: 'കുന്നപ്പുള്ളി അമ്മയുടെ കാരുണ്യത്തെക്കുറിച്ച് ക്ഷേത്രം പറഞ്ഞുവരുന്ന ഒരു കഥയുണ്ട്: നാടിനെ ബാധിച്ച വസൂരി രോഗത്തിൽ നിന്ന് അമ്മ മക്കളെ രക്ഷിച്ചു. രോഗം മാറിയ നാട്ടുകാർ ക്ഷേത്രത്തിൽ വന്ന് സ്വന്തം കൈകൊണ്ട് പായസം വെച്ച് ഭഗവതിയെ ഊട്ടി ആഘോഷിച്ച ദിവസമാണ് കുമ്മാട്ടിയായി ആഘോഷിക്കുന്നത്. ഇന്നും കുമ്മാട്ടി ദിവസം ഭക്തർ പായസം വെച്ച് ആചരിക്കുന്നു.' } },
-  { id: 'prathishta',
-    title: { en: 'Consecration in 1983', ml: '1983-ലെ പ്രതിഷ്ഠ' },
-    body: { en: 'The present idol (bimbam), made of karingali wood, was installed between 24 and 28 March 1983. The consecration anniversary is marked with large celebrations, with annadanam (community feast) as the main offering.',
-      ml: 'കരിങ്കല്ല് കൊണ്ട് ഉണ്ടാക്കിയ ബിംബം 1983 മാർച്ച് 24 മുതൽ 28 വരെയുള്ള ദിവസങ്ങളിൽ പ്രതിഷ്ഠിച്ചു. പ്രതിഷ്ഠാദിനം വിപുലമായ പരിപാടികളോടെ ആഘോഷിക്കുന്നു; അന്നദാനമാണ് പ്രധാനം.' } },
-  { id: 'sub',
-    title: { en: 'The Sub-Deities (2013)', ml: 'ഉപദൈവങ്ങൾ (2013)' },
-    body: { en: 'In 2013 separate shrines were built and idols consecrated for the sub-deities Ganapathy, Ayyappan, the Nagas and Hanuman. Bhairavan and Maruthaveeran are also worshipped at the north-eastern corner of the temple.',
-      ml: '2013-ൽ ഉപദൈവങ്ങളായ ഗണപതി, അയ്യപ്പൻ, നാഗങ്ങൾ, ഹനുമാൻ എന്നിവർക്ക് പ്രത്യേക ക്ഷേത്രങ്ങൾ പണിത് പ്രതിഷ്ഠിച്ച് ആരാധിച്ചുവരുന്നു. ക്ഷേത്രത്തിന്റെ വടക്കു കിഴക്കേ മൂലയിൽ ഭൈരവന്റെയും മരുതവീരന്റെയും വിഗ്രഹങ്ങളും പ്രതിഷ്ഠിച്ച് ആരാധിക്കുന്നു.' } },
-  { id: 'admin',
+    body: {
+      en: 'According to a legend widely told about the temple\'s origin, Adiparashakthi appeared as three sisters in the Kanjikkulam area of Ezhakkad and visited the home of a devout family. The eldest is worshipped as Kunnappulli Amma at Ezhakkad, the second as Mancheri Bhagavathy, and the third as Sathram Kavil Bhagavathy at Kanjikkulam. Kongattu Nair and the villagers are said to have consecrated and worshipped the Goddess.',
+      ml: 'ഈ ക്ഷേത്രോൽപ്പത്തിയെപ്പറ്റി പ്രചാരത്തിലുള്ള ഐതിഹ്യമനുസരിച്ച്, ആദിപരാശക്തി മൂന്ന് സഹോദരിമാരുടെ രൂപത്തിൽ എഴക്കാട് ദേശത്തെ കാഞ്ഞിക്കുളത്ത് ഒരു ഭക്തകുടുംബത്തിൽ എഴുന്നള്ളി. ജ്യേഷ്ഠത്തി എഴക്കാട് കുന്നപ്പുള്ളി അമ്മയായും, രണ്ടാമത്തെ സഹോദരി മാഞ്ചേരി ഭഗവതിയായും, മൂന്നാമത്തെ സഹോദരി കാഞ്ഞിക്കുളത്ത് സത്രം കാവിൽ ഭഗവതിയായും വാഴുന്നു. കോങ്ങാട്ട് നായരും നാട്ടുകാരും ചേർന്ന് ദേവിയെ പ്രതിഷ്ഠിച്ച് ആരാധിച്ചു എന്നാണ് വിശ്വാസം.'
+    }
+  },
+  { "id": "growth", "title": { "en": "How the Temple Grew", "ml": "ക്ഷേത്രത്തിന്റെ വളർച്ച" }, "body": { "en": "Kongattu Nair and others first consecrated the Goddess in a wooden shrine in the compound of a Nair household at Arthakkattu, about 100 metres west of the present temple. Her presence is still believed to remain there.\n\nElders say that on Fridays at midnight the Goddess and her attendants danced in the nearby fields, known as Kalikkalikandam. Velas coming to the Kavu play there first.\n\nWhen the Kongad Swaroopam accepted the authority of the Namboothiris, the grove passed to them. The Olappamanna Mana then consecrated the Goddess at the present site. The Nairs kept the right to perform her worship.", "ml": "അർത്തക്കാട്ടെ ഒരു നായർ തറവാടിന്റെ തൊടിയിലെ മരക്കുടിലിലാണ് കോങ്ങാട്ട് നായരും മറ്റും ഭഗവതിയെ ആദ്യം പ്രതിഷ്ഠിച്ചത്. ദേവീസാന്നിധ്യം ഇന്നും അവിടെയുണ്ടെന്ന് വിശ്വാസം.\n\nവെള്ളിയാഴ്ച അർദ്ധരാത്രികളിൽ ദേവിയും പരിവാരങ്ങളും നൃത്തം ചെയ്തിരുന്ന വയലുകൾ കളിക്കളിക്കണ്ടം എന്നറിയപ്പെടുന്നു.\n\nപിന്നീട് ഒളപ്പമണ്ണ മനക്കാർ ദേവിയെ ഇന്നത്തെ സ്ഥാനത്ത് പ്രതിഷ്ഠിച്ചു. പൂജ ചെയ്യാനുള്ള അവകാശം നായന്മാർക്കുതന്നെ തുടർന്നു." } },
+  { "id": "kodungallur", "title": { "en": "Kodungallur Amma and Kunnappulli Amma", "ml": "കൊടുങ്ങല്ലൂരമ്മയും കുന്നപ്പുള്ളി അമ്മയും" }, "body": { "en": "Other Goddesses would offer Kodungallur Bhadrakali a share of their offerings. Once Kunnappulli Amma could not do so. Suspecting defiance, Kodungallur Amma appeared at night on the Kalladikkodan Hills in a fierce form with 64 arms, blazing eyes and a thunderous roar.\n\nShe struck again and again, but Kunnappulli Amma dodged every blow. She explained that her children were poor and she asked nothing of them. Unmoved, Kodungallur Amma vowed to destroy them within seven days.\n\nThe next morning the children were dying of smallpox. Kunnappulli Amma caught Vasurimala, who fell at her feet and begged for her life. The Mother spared her, offered the blood of 101 deer at what is now Maanvettikkandam, 150 metres north of the temple, and the illness vanished.", "ml": "മറ്റു ഭഗവതിമാർ വഴിപാടിന്റെ ഒരു ഭാഗം കൊടുങ്ങല്ലൂരമ്മയ്ക്ക് കാഴ്ചവെക്കുമായിരുന്നു. ഒരിക്കൽ കുന്നപ്പുള്ളി അമ്മയ്ക്ക് അതിന് കഴിഞ്ഞില്ല. ധിക്കാരമെന്ന് കരുതി കൊടുങ്ങല്ലൂരമ്മ 64 കൈകളുള്ള ഉഗ്രരൂപത്തിൽ കല്ലടിക്കോടൻ മലമുകളിൽ പ്രത്യക്ഷയായി.\n\nവാൾ കൊണ്ടുള്ള വെട്ടുകളെല്ലാം കുന്നപ്പുള്ളി അമ്മ ഒഴിഞ്ഞുമാറി. തന്റെ മക്കൾ നിർധനരാണെന്ന് പറഞ്ഞിട്ടും കൊടുങ്ങല്ലൂരമ്മ കുലുങ്ങിയില്ല; ഏഴു ദിവസത്തിനകം മക്കളെ വകവരുത്തുമെന്ന് പറഞ്ഞു മടങ്ങി.\n\nപിറ്റേന്ന് മക്കൾ വസൂരി ബാധിച്ച് അവശരായി. അമ്മ വസൂരിമാലയെ പിടികൂടി; അവൾ കേണപേക്ഷിച്ചപ്പോൾ വധിക്കാതെ വിട്ടു. 101 മാനുകളുടെ കുരുതി നൽകിയതോടെ രോഗം നിശ്ശേഷം മാറി. ആ സ്ഥലമാണ് മാൻവെട്ടിക്കണ്ടം." } },
+  { "id": "kummati", "title": { "en": "Kummati", "ml": "കുമ്മാട്ടി" }, "body": { "en": "Once their children recovered, the villagers cooked payasam with their own hands and offered it to the Goddess. That day became Kummati. Devotees once lit hearths in and around the temple for Pongala; today this is done on a smaller scale.", "ml": "രോഗം മാറിയ നാട്ടുകാർ സ്വന്തം കൈകൊണ്ട് പായസം വെച്ച് ഭഗവതിക്ക് നിവേദിച്ചു. ആ ദിവസമാണ് കുമ്മാട്ടി. പണ്ട് ക്ഷേത്രത്തിനകത്തും പുറത്തും അടുപ്പുകൂട്ടി പൊങ്കാല ഇട്ടിരുന്നു; ഇപ്പോൾ നാമമാത്രമാണ്." } },
+  { "id": "sisters", "title": { "en": "Customs of the Sister Temples", "ml": "സഹോദരി ക്ഷേത്രങ്ങളിലെ ആചാരം" }, "body": { "en": "Offerings are still prepared in iron and earthen pots at the sisters' temples. The sanctum at Kanjikkulam has no roof. As the sisters are believed to gather on special days, when one temple celebrates, the other two hold no celebrations. They are regarded as aspects of Thirumanthamkunnu Bhagavathy of Kongad.", "ml": "സഹോദരിമാരുടെ ക്ഷേത്രങ്ങളിൽ ഇന്നും ഇരുമ്പുചട്ടിയിലും മൺചട്ടിയിലും നിവേദ്യം ഒരുക്കുന്നു. കാഞ്ഞിക്കുളത്തെ ശ്രീകോവിലിന് മേൽക്കൂരയില്ല. ഒരിടത്ത് ആഘോഷമുള്ളപ്പോൾ മറ്റു രണ്ടിടത്തും ആഘോഷങ്ങൾ പാടില്ല. കോങ്ങാട് തിരുമാന്ധാംകുന്ന് ഭഗവതിയുടെ അംശമായി ഇവരെ കരുതുന്നു." } },
+  { "id": "prathishta", "title": { "en": "Consecration and Renewal", "ml": "പ്രതിഷ്ഠയും നവീകരണവും" }, "body": { "en": "The old idol, damaged with age, was replaced by one of black stone. Later, as advised by an Ashtamangala Prasnam led by astrologer Akathethara Sri Madhusoodana Panicker, the flagstaff was reconsecrated and Navikarana Kalasam performed over eleven days.\n\nPrathishta Day is now on the Chithira star in Mithunam. The Goddess's birthday is marked with Prasada Oottu on Chithira every Malayalam month.", "ml": "പഴക്കംചെന്ന ബിംബം മാറ്റി കരിങ്കൽ ബിംബം പ്രതിഷ്ഠിച്ചു. അകത്തെത്തറ ശ്രീ മധുസൂദനപ്പണിക്കരുടെ കാർമികത്വത്തിലെ അഷ്ടമംഗല്യപ്രശ്നവിധി പ്രകാരം 11 ദിവസത്തെ ധ്വജ പുനഃപ്രതിഷ്ഠയും നവീകരണകലശവും നടത്തി.\n\nപ്രതിഷ്ഠാദിനം ഇനി മിഥുനത്തിലെ ചിത്ര നാളിലാണ്. എല്ലാ മലയാളമാസവും ചിത്ര നാളിൽ പ്രസാദഊട്ടോടെ പിറന്നാൾ ആഘോഷിക്കുന്നു." } },
+  {
+    id: 'sub',
+    title: { en: 'The Sub-Deities', ml: 'ഉപദൈവങ്ങൾ' },
+    body: {
+      en: 'Separate shrines were built and idols consecrated for the sub-deities Ganapathy, Ayyappan, the Nagas and Hanuman. Bhairavan and Maruthaveeran are also worshipped at the north-eastern corner of the temple. Aasharikavu (Cherukunnappullikkavu) and Musharikavu are special places of worship for the Aashari and Mushari communities. On Thalappoli day, other groves in the region celebrate too.',
+      ml: 'ഉപദൈവങ്ങളായ ഗണപതി, അയ്യപ്പൻ, നാഗങ്ങൾ, ഹനുമാൻ എന്നിവർക്ക് പ്രത്യേക ക്ഷേത്രങ്ങൾ പണിത് പ്രതിഷ്ഠിച്ച് ആരാധിച്ചുവരുന്നു. ക്ഷേത്രത്തിന്റെ വടക്കു കിഴക്കേ മൂലയിൽ ഭൈരവന്റെയും മരുതവീരന്റെയും വിഗ്രഹങ്ങളും പ്രതിഷ്ഠിച്ച് ആരാധിക്കുന്നു. ആശാരിക്കാവ് (ചെറുകുന്നപ്പുള്ളിക്കാവ്), മുശാരിക്കാവ് എന്നിവ ആശാരി, മൂശാരി സമുദായങ്ങളുടെ ആരാധനാകേന്ദ്രങ്ങളാണ്.'
+    }
+  },
+  {
+    id: 'admin',
     title: { en: 'Administration', ml: 'ഭരണം' },
-    body: { en: 'The temple is administered by Olappamanna Mana Devaswom (Ezhakkad). An advisory committee works together with the trustee in the management of the temple and the conduct of festivals.',
-      ml: 'ഒളപ്പമണ്ണ മന ദേവസ്വത്തിന്റെ (എഴക്കാട്) കീഴിലാണ് ക്ഷേത്രത്തിന്റെ ഭരണം. ക്ഷേത്രഭരണ കാര്യങ്ങളിലും ഉത്സവ നടത്തിപ്പിലും ട്രസ്റ്റിയോടു ചേർന്ന് ഒരു ഉപദേശക സമിതിയും പ്രവർത്തിക്കുന്നു.' } },
-];
-export const historyTimeline = [
-  { year: '1983', title: { en: 'Consecration of the present idol', ml: 'ബിംബപ്രതിഷ്ഠ' }, body: { en: '24–28 March 1983.', ml: '1983 മാർച്ച് 24–28.' } },
-  { year: '2013', title: { en: 'Shrines for the sub-deities', ml: 'ഉപദൈവ ക്ഷേത്രങ്ങൾ' }, body: { en: 'Ganapathy, Ayyappan, Nagas and Hanuman installed.', ml: 'ഗണപതി, അയ്യപ്പൻ, നാഗങ്ങൾ, ഹനുമാൻ എന്നിവരുടെ പ്രതിഷ്ഠ.' } },
-  { year: '2024', title: { en: 'Offering rates revised', ml: 'വഴിപാട് നിരക്കുകൾ പുതുക്കി' }, body: { en: 'New rates in effect from 1 March 2024.', ml: '2024 മാർച്ച് 1 മുതൽ പുതിയ നിരക്കുകൾ.' } },
-  { year: '2027', title: { en: 'Special days announced', ml: 'വിശേഷ ദിവസങ്ങൾ' }, body: { en: 'Makara Chovva, Kummati, Vishu Vela, Thalappoli and more.', ml: 'മകരച്ചൊവ്വ, കുമ്മാട്ടി, വിഷുവേല, താലപ്പൊലി തുടങ്ങിയവ.' } },
+    body: {
+      en: 'The temple is administered by Olappamanna Mana Devaswom (Ezhakkad). A temple committee and Matru Samithi work together with the trustee in the management of the temple and the conduct of festivals.',
+      ml: 'ഒളപ്പമണ്ണ മന ദേവസ്വത്തിന്റെ (എഴക്കാട്) കീഴിലാണ് ക്ഷേത്രത്തിന്റെ ഭരണം. ക്ഷേത്രഭരണ കാര്യങ്ങളിലും ഉത്സവ നടത്തിപ്പിലും ട്രസ്റ്റിയോടു ചേർന്ന് ക്ഷേത്ര കമ്മിറ്റിയും മാതൃസമിതിയും പ്രവർത്തിക്കുന്നു.'
+    }
+  },
 ];

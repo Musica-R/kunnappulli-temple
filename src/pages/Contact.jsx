@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { MapPin, Phone, Mail, Clock, Navigation, Landmark } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Navigation } from 'lucide-react';
 import SloganEyebrow from '../components/common/SloganEyebrow';
 import { useLanguage } from '../hooks/useLanguage';
 import ContactForm from '../components/contact/ContactForm';
@@ -24,8 +24,8 @@ export default function Contact() {
         <StaggerItem key={label} className="cx-card"><div className="cx-card-head"><span className="cx-icon"><Icon aria-hidden="true" /></span><div><h3>{label}</h3><p>{subtitle}</p></div></div><div className="cx-card-body">{body}</div>{label === t('contact.addressLabel') && <a className="cx-directions" href={d.mapsUrl} target="_blank" rel="noreferrer">{t('contact.directions')} <Navigation size={16} /></a>}</StaggerItem>))}</StaggerContainer>
     </section>
     <section className="cx-main">
-      <FadeIn className="cx-form"><h2>{tr('Send Us an Enquiry', 'അന്വേഷണം അയക്കുക')}</h2><p>{t('contact.intro')}</p><ContactForm /></FadeIn>
-      <aside className="cx-map-panel"><h2>{t('contact.mapTitle')}</h2><p>{tr('Plan your visit with sanctuary directions and nearby landmarks.', 'വഴി മനസ്സിലാക്കി ദർശനം ആസൂത്രണം ചെയ്യുക.')}</p><div className="cx-map"><iframe title={t('contact.mapTitle')} src={d.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div><div className="cx-map-address"><MapPin aria-hidden="true" /><div><strong>{t('common.templeName')}</strong><p>{d.address[lang]}</p></div></div><a className="btn btn-ghost cx-map-link" href={d.mapsUrl} target="_blank" rel="noreferrer">{t('contact.directions')}</a></aside>
+      <FadeIn className="cx-form"><h2>{tr('Send Us an Enquiry', 'അന്വേഷണം അയക്കുക')}</h2><ContactForm /></FadeIn>
+      <aside className="cx-map-panel"><h2>{t('contact.mapTitle')}</h2><p>{tr('Plan your visit with sanctuary directions and nearby landmarks.', 'വഴി മനസ്സിലാക്കി ദർശനം ആസൂത്രണം ചെയ്യുക.')}</p><div className="cx-map"><iframe title={t('contact.mapTitle')} src={d.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div><a className="btn btn-ghost cx-map-link" href={d.mapsUrl} target="_blank" rel="noreferrer">{t('contact.directions')}</a></aside>
     </section>
-    <section className="cx-bank"><div className="cx-bank-heading"><span className="cx-bank-icon"><Landmark aria-hidden="true" /></span><div><h2>{t('offerings.bookTitle')}</h2><p>{t('offerings.officer')}</p></div></div><dl className="contact-bank-details"><div><dt>{t('offerings.bank')}</dt><dd>{d.bank.name}</dd></div><div><dt>{t('offerings.account')}</dt><dd>{d.bank.account}</dd></div><div><dt>{t('offerings.ifsc')}</dt><dd>{d.bank.ifsc}</dd></div></dl></section></>);
+    </>);
 }

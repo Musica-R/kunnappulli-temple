@@ -1,40 +1,42 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Flower2 } from 'lucide-react';
+import { ArrowUpRight, Flame, Flower2, Soup, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { generalOfferings } from '../../data/offeringsData';
+import FadeIn from '../animations/FadeIn';
+import '../../styles/pages/homeOfferings.css';
 
-const featuredNames = ['Pushpanjali', 'Niramala', 'Palpayasam (milk payasam)', 'Trikala Pooja'];
+const featured = [
+  ['Pushpanjali', Flower2],
+  ['Niramala', Sparkles],
+  ['Palpayasam (milk payasam)', Soup],
+  ['Trikala Pooja', Flame],
+];
 
 export default function HomeOfferings() {
   const { t, lang } = useLanguage();
-  const formatPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
-  const offerings = featuredNames
-    .map((name) => generalOfferings.find((offering) => offering.en === name))
-    .filter(Boolean);
+  const items = featured
+    .map(([name, Icon]) => ({ ...generalOfferings.find((o) => o.en === name), Icon }))
+    .filter((o) => o.en);
 
   return (
-    <section className="home-offerings" aria-labelledby="home-offerings-title">
-      <div className="home-offerings-inner">
-        <header className="home-offerings-head">
-          <span className="home-offerings-kicker"><Flower2 size={16} aria-hidden="true" />{t('offerings.generalTitle')}</span>
-          <h2 id="home-offerings-title">{t('offerings.title')}</h2>
+    <section className="hof" aria-labelledby="hof-title">
+      <div className="hof-in">
+        <FadeIn className="hof-head">
+          <span className="hof-kicker">{t('offerings.generalTitle')}</span>
+          <h2 id="hof-title">{t('offerings.title')}</h2>
           <p>{t('offerings.intro')}</p>
-        </header>
-
-        <div className="home-offerings-grid">
-          {offerings.map((offering, index) => (
-            <article className="home-offering-card" key={offering.en}>
-              <span className="home-offering-index">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{lang === 'ml' ? offering.ml : offering.en}</h3>
-              <p className="home-offering-price">
-                {offering.price == null ? t('offerings.priceVaries') : formatPrice.format(offering.price)}
-              </p>
-            </article>
+        </FadeIn>
+        <ul className="hof-grid">
+          {items.map(({ en, ml, price, Icon }) => (
+            <li className="hof-card" key={en}>
+              <span className="hof-icon"><Icon size={26} aria-hidden="true" /></span>
+              <h3>{lang === 'ml' ? ml : en}</h3>
+              <p className="hof-price">{price == null ? t('offerings.priceVaries') : '₹' + price.toLocaleString('en-IN')}</p>
+            </li>
           ))}
-        </div>
-
-        <div className="home-offerings-actions">
-          <Link className="home-offerings-link" to="/offerings">{t('offerings.viewAll')}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+        </ul>
+        <div className="hof-cta">
+          <Link className="btn btn-red" to="/offerings">{t('offerings.viewAll')} <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

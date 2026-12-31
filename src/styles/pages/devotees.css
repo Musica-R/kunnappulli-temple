@@ -1,0 +1,118 @@
+.devotee-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.5rem
+}
+
+.devotee-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1rem;
+    border: 1px solid var(--red);
+    border-radius: 999px;
+    background: var(--ivory);
+    color: var(--red);
+    font: 600 .95rem var(--sans);
+    cursor: pointer;
+    transition: background .25s, color .25s
+}
+
+.devotee-tabs button span {
+    font-size: .75rem;
+    opacity: .75
+}
+
+.devotee-tabs button[aria-pressed="true"] {
+    background: var(--red);
+    color: var(--ivory)
+}
+
+.devotee-tabs button:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px
+}
+
+.devotee-title {
+    font: 700 1.4rem var(--serif);
+    color: var(--red);
+    margin: 1.8rem 0 1rem
+}
+
+.devotee-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: .7rem
+}
+
+.devotee-list li {
+    display: flex;
+    gap: .7rem;
+    padding: .75rem .9rem;
+    background: var(--ivory);
+    border-left: 4px solid var(--red);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    animation: devotee-in .45s ease both
+}
+
+.devotee-list li:nth-child(3n+2) {
+    animation-delay: .07s
+}
+
+.devotee-list li:nth-child(3n) {
+    animation-delay: .14s
+}
+
+.devotee-list .no {
+    flex: none;
+    min-width: 1.6rem;
+    color: var(--red);
+    font-weight: 700
+}
+
+@keyframes devotee-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media(max-width:768px) {
+    .devotee-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
+    }
+}
+
+@media(max-width:520px) {
+    .devotee-list {
+        grid-template-columns: 1fr
+    }
+
+    .devotee-tabs button {
+        padding: .45rem .8rem;
+        font-size: .85rem
+    }
+}
+
+@media(max-width:320px) {
+    .devotee-tabs button {
+        width: 100%;
+        justify-content: center
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .devotee-list li {
+        animation: none
+    }
+}

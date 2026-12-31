@@ -1,16 +1,14 @@
-import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
-const Home = lazy(() => import('./pages/Home'));
-const History = lazy(() => import('./pages/History'));
-const Festivals = lazy(() => import('./pages/Festivals'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Offerings = lazy(() => import('./pages/Offerings'));
-const Contact = lazy(() => import('./pages/Contact'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+import Home from './pages/Home';
+import History from './pages/History';
+import Festivals from './pages/Festivals';
+import Gallery from './pages/Gallery';
+import Offerings from './pages/Offerings';
+import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 export default function App() {
   return (
-    <Suspense fallback={null}>
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />
@@ -22,6 +20,5 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </Suspense>
   );
 }

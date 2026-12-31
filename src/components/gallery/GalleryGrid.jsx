@@ -21,7 +21,7 @@ export default function GalleryGrid() {
           {items.map((it, n) => (
             <motion.li layout key={it.id} className={'gal-item s' + (n % 3)}>
               <button type="button" aria-label={t('gallery.lb.open') + ': ' + t('gallery.captions.' + it.id)} onClick={() => setIndex(n)}>
-                <ImageOrPlaceholder item={it} />{it.video && <span className="play" aria-hidden="true">▶</span>}<span className="cap">{t('gallery.captions.' + it.id)}</span>
+                <ImageOrPlaceholder item={it} />{it.video && <span className="play" aria-hidden="true">▶</span>}
               </button>
             </motion.li>
           ))}

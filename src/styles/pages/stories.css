@@ -1,0 +1,145 @@
+.stp {
+    padding: clamp(3.5rem, 9vw, 6.5rem) 1.25rem;
+    background: #2c0703;
+    color: var(--silver)
+}
+
+.stp-in {
+    max-width: 1100px;
+    margin: auto
+}
+
+.stp-head {
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+    text-align: center
+}
+
+.stp-head span {
+    color: var(--brass);
+    font: 700 .8rem var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase
+}
+
+.stp-head h2 {
+    margin: .5rem 0 .8rem;
+    color: #f1d49b;
+    font: 700 clamp(2rem, 5vw, 3.4rem)/1.2 var(--serif)
+}
+
+.stp-head p {
+    margin: 0 auto
+}
+
+.stp-row {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    margin-bottom: 3rem
+}
+
+.stp-img {
+    grid-row: 1;
+    grid-column: 1;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border: 1px solid var(--brass);
+    padding: 8px
+}
+
+.stp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s
+}
+
+.stp-row:hover img {
+    transform: scale(1.05)
+}
+
+.stp-text {
+    grid-row: 1;
+    grid-column: 2;
+    position: relative;
+    z-index: 1;
+    margin-left: -3rem;
+    padding: 2rem;
+    background: var(--ivory);
+    color: var(--ink);
+    border-top: 5px solid var(--brass);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35)
+}
+
+.stp-text b {
+    display: block;
+    font: 700 3.2rem/1 var(--serif);
+    color: rgba(153, 27, 13, .22)
+}
+
+.stp-text small {
+    color: var(--brass);
+    font: 700 .75rem var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase
+}
+
+.stp-text h3 {
+    margin: .3rem 0 .6rem;
+    color: var(--red);
+    font: 700 clamp(1.5rem, 3vw, 2rem)/1.3 var(--serif)
+}
+
+.stp-text p {
+    margin: 0
+}
+
+.stp-in>*:nth-child(odd) .stp-img {
+    grid-column: 2
+}
+
+.stp-in>*:nth-child(odd) .stp-row {
+    grid-template-columns: .85fr 1.15fr
+}
+
+.stp-in>*:nth-child(odd) .stp-text {
+    grid-column: 1;
+    margin: 0 -3rem 0 0
+}
+
+@media(max-width:768px) {
+
+    .stp-row,
+    .stp-in>*:nth-child(odd) .stp-row {
+        grid-template-columns: 1fr
+    }
+
+    .stp-img,
+    .stp-in>*:nth-child(odd) .stp-img {
+        grid-column: 1;
+        grid-row: 1
+    }
+
+    .stp-text,
+    .stp-in>*:nth-child(odd) .stp-text {
+        grid-column: 1;
+        grid-row: 2;
+        margin: -2.5rem 1rem 0
+    }
+}
+
+@media(max-width:320px) {
+
+    .stp-text,
+    .stp-in>*:nth-child(odd) .stp-text {
+        margin: -1.5rem .4rem 0;
+        padding: 1.2rem
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .stp-img img {
+        transition: none
+    }
+}

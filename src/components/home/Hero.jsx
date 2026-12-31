@@ -46,8 +46,8 @@ export default function Hero() {
         </div>
       </div>
       <a className="scroll-cue" href="#intro">
-        <span>{t("home.scroll")}</span>
-        <i aria-hidden="true" />
+        {/* <span>{t("home.scroll")}</span> */}
+        {/* <i aria-hidden="true" /> */}
       </a>
     </section>
   );

@@ -31,7 +31,7 @@ export default function OlaiChuvadi() {
                 onDragEnd={(_, info) => { if (info.offset.y < -70) go(1); else if (info.offset.y > 70) go(-1); }}>
                 <span className="leaf-tie leaf-tie-left" aria-hidden="true" />
                 <span className="leaf-tie leaf-tie-right" aria-hidden="true" />
-                <span className="leaf-no">{t('olai.leaf')} {i + 1}</span><h3>{s.title[lang]}</h3><p>{s.body[lang]}</p>
+                <span className="leaf-no">{t('olai.leaf')} {i + 1}</span><h3>{s.title[lang]}</h3><p>{s.body[lang].split('\n\n')[0]}</p>
               </motion.article>
             </AnimatePresence>
           </div>

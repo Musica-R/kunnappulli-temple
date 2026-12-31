@@ -9,8 +9,8 @@ export default function ContactForm() {
   const [state, setState] = useState('idle');
   const validate = () => {
     const e = {};
-    fields.forEach((f) => { if (!v[f].trim()) e[f] = 'required'; });
-    if (v.phone && !/^(\+91[\s-]?)?[6-9]\d{9}$/.test(v.phone.trim())) e.phone = 'badPhone';
+    fields.forEach((f) => { if (f !== 'email' && !v[f].trim()) e[f] = 'required'; });
+    if (v.phone && !/^(\+91[\s-]?)?[6-9]\d{9}$/.test(v.phone.replace(/[\s-]/g, ''))) e.phone = 'badPhone';
     if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = 'badEmail';
     return e;
   };
@@ -18,7 +18,7 @@ export default function ContactForm() {
     ev.preventDefault();
     const e = validate(); setErrs(e);
     if (Object.keys(e).length) return;
-    const text = fields.map((f) => `${t('contact.' + f)}: ${v[f].trim()}`).join('\n');
+    const text = fields.filter((f) => v[f].trim()).map((f) => `${t('contact.' + f)}: ${v[f].trim()}`).join('\n');
     window.open(`https://wa.me/${templeData.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     setState('success');
   };

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+// No fade between routes: starting a page at opacity 0 showed up as a flash.
 export default function PageTransition({ children }) {
-  return <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>{children}</motion.div>;
+  return <div>{children}</div>;
 }

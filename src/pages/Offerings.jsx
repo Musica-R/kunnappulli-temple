@@ -4,6 +4,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { generalOfferings, subDeityOfferings, specialOfferings } from '../data/offeringsData';
 import { templeData as d } from '../data/templeData';
 import FadeIn from '../components/animations/FadeIn';
+import DevoteeLists from '../components/offerings/DevoteeLists';
 const Row = ({ n, name, price, t }) => (
   <li>{n && <span className="no">{n}</span>}<span className="nm">{name}</span><span className="dots" aria-hidden="true" /><span className="pr">{price ? '₹' + price.toLocaleString('en-IN') : price === undefined ? '' : t('offerings.priceVaries')}</span></li>
 );
@@ -17,6 +18,7 @@ export default function Offerings() {
       <div className="deity-cards">{subDeityOfferings.map((g) => <article key={g.title.en} className="deity-card"><h3>{g.title[lang]}</h3><ul className="price-list one">{g.items.map((o) => <Row key={o.en} name={o[lang]} price={o.price} t={t} />)}</ul></article>)}</div></FadeIn></div></section>
     <section className="band band-silver"><div className="band-wide"><FadeIn><h2>{t('offerings.specialTitle')}</h2><p>{t('offerings.specialIntro')} <a href={'tel:' + d.phone.replace(/\s/g, '')}>{d.phone}</a></p>
       <div className="deity-cards">{specialOfferings.map((g) => <article key={g.title.en} className="deity-card"><h3>{g.title[lang]}</h3><ul className="plain">{g.items.map((o) => <li key={o.en}>{o[lang]}</li>)}</ul></article>)}</div></FadeIn></div></section>
+    <DevoteeLists />
     <section className="band band-blue"><div className="band-inner"><FadeIn><h2>{t('offerings.notesTitle')}</h2>
       <ul className="notes"><li>{t('offerings.note1')}</li><li>{t('offerings.note2')}</li><li>{lang === 'ml' ? 'ദർശന സമയം: രാവിലെ 5.30 – 10.30, വൈകിട്ട് 5.30 – 7.30' : 'Darshan: 5:30 – 10:30 AM and 5:30 – 7:30 PM'}</li></ul>
       <h3 className="side-h">{t('offerings.bookTitle')}</h3>
