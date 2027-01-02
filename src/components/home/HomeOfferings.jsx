@@ -22,7 +22,6 @@ export default function HomeOfferings() {
     <section className="hof" aria-labelledby="hof-title">
       <div className="hof-in">
         <FadeIn className="hof-head">
-          <span className="hof-kicker">{t('offerings.generalTitle')}</span>
           <h2 id="hof-title">{t('offerings.title')}</h2>
           <p>{t('offerings.intro')}</p>
         </FadeIn>

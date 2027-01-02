@@ -1,30 +1,36 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { slogans } from '../../data/sloganData';
-// Rotating invocation band shown above the footer on every page. Pauses on hover/focus; no auto-rotation with reduced motion.
+import goddess from '../../assets/img/30.jpg';
+
+// Invocation section above the footer: goddess on the left, all three invocations visible together.
 export default function SloganBand() {
   const { t, lang } = useLanguage();
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (reduce || paused) return;
-    const id = setInterval(() => setI((x) => (x + 1) % slogans.length), 7000);
-    return () => clearInterval(id);
-  }, [reduce, paused]);
-  const s = slogans[i];
+  const linesOf = (s) => (lang === 'ml' ? s.lines : s.translit);
+  const shloka = slogans.find((s) => s.id === 'shloka');
+  const calls = slogans.filter((s) => s.id !== 'shloka');
+
   return (
-    <section className="slogan-band" aria-label={t('slogan.label')} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <span className="deepam-s" aria-hidden="true" />
-      <AnimatePresence mode="wait">
-        <motion.blockquote key={s.id} className="sb" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5 }} aria-live="off">
-          {lang === 'ml' && <p className="sb-ml" lang="ml">{s.lines.map((l) => <span key={l}>{l}</span>)}</p>}
-          {lang === 'en' && <p className="sb-tr">{s.translit.map((l) => <span key={l}>{l}</span>)}</p>}
-          <p className="sb-mean">{s.meaning[lang]}</p>
-        </motion.blockquote>
-      </AnimatePresence>
-      <div className="olai-dots">{slogans.map((x, k) => <button key={x.id} type="button" aria-label={`${t('slogan.goto')} ${k + 1}`} aria-current={k === i} onClick={() => setI(k)}><i /></button>)}</div>
+    <section className="am" aria-label={t('slogan.label')}>
+      <div className="am-in">
+        <figure className="am-shrine">
+          <img src={goddess} alt={t('common.templeName')} loading="lazy" />
+        </figure>
+        <div className="am-body">
+          <div className="am-calls">
+            {calls.map((s) => (
+              <div key={s.id}>
+                <p className="am-call" lang={lang}>{linesOf(s)[0]}</p>
+                <p className="am-call-mean">{s.meaning[lang]}</p>
+              </div>
+            ))}
+          </div>
+          <blockquote className="am-verse">
+            <span className="am-om" aria-hidden="true">ॐ</span>
+            <p className="am-lines" lang={lang}>{linesOf(shloka).map((l) => <span key={l}>{l}</span>)}</p>
+            <p className="am-mean">{shloka.meaning[lang]}</p>
+          </blockquote>
+        </div>
+      </div>
     </section>
   );
 }

@@ -5,8 +5,8 @@ import { useLanguage } from '../hooks/useLanguage';
 import { historySections } from '../data/historyData';
 import TrustAbout from '../components/home/TrustAbout';
 import FadeIn from '../components/animations/FadeIn';
-import grove from '../assets/images/4.jpg';
-import committee from '../assets/images/2.jpg';
+import grove from '../assets/img/36.JPG';
+import committee from '../assets/img/44.jpg';
 
 import his1 from "../assets/images/h2.png";
 import his2 from "../assets/images/god.webp";

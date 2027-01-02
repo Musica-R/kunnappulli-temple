@@ -22,6 +22,7 @@ import './styles/redesign.css';
 import './styles/redesign2.css';
 import './styles/redesign3.css';
 import './styles/responsive.css';
+import './styles/upgrade.css';
 createRoot(document.getElementById('root')).render(
   <HelmetProvider><BrowserRouter><LanguageProvider><App /></LanguageProvider></BrowserRouter></HelmetProvider>
 );
