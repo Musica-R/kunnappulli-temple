@@ -1,12 +1,12 @@
-// Photos live in src/assets/img. Numbered photos up to 70.JPG are picked up below
+// Photos live in src/assets/imgs. Numbered photos up to 70.JPG are picked up below
 // (add captions in src/locales/en.extra.js and ml.extra.js).
-const files = import.meta.glob('../assets/img/*.{jpg,JPG,jpeg,JPEG,png}', {
+const files = import.meta.glob('../assets/imgs/*.{jpg,JPG,jpeg,JPEG,png}', {
   eager: true,
   query: '?url',
   import: 'default'
 });
 
-const file = (name) => files['../assets/img/' + name];
+const file = (name) => files['../assets/imgs/' + name];
 
 export const galleryCategories = ['all', 'temple', 'deity', 'events'];
 

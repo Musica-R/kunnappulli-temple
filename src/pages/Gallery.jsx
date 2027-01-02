@@ -36,7 +36,7 @@ export default function Gallery() {
   return (<><Helmet><title>{t('gallery.title')} · {t('common.templeName')}</title><meta name="description" content={t('gallery.intro')} /></Helmet>
     <section className="page-head ph ph-gallery"><SloganEyebrow /><h1>{t('gallery.title')}</h1><p>{tr('Explore the sacred spaces, devotional moments and traditions of our temple.', 'നമ്മുടെ ക്ഷേത്രത്തിലെ പുണ്യസ്ഥലങ്ങളും പാരമ്പര്യങ്ങളും കാണാം.')}</p></section>
     <section className="gal-collection"><GalleryGrid /></section>
-    <FestivalJourney t={t} tr={tr} />
+    {/* <FestivalJourney t={t} tr={tr} /> */}
     <StoriesPreserved />
     <section className="gal-preserve">
       <div className="gal-preserve-inner"><div><span className="gal-kicker">{tr('Sacred continuity', 'പുണ്യ തുടർച്ച')}</span>

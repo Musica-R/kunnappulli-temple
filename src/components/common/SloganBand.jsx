@@ -1,6 +1,6 @@
 import { useLanguage } from '../../hooks/useLanguage';
 import { slogans } from '../../data/sloganData';
-import goddess from '../../assets/img/30.jpg';
+import goddess from '../../assets/imgs/30.jpg';
 
 // Invocation section above the footer: goddess on the left, all three invocations visible together.
 export default function SloganBand() {

@@ -5,27 +5,27 @@ import { useLanguage } from '../hooks/useLanguage';
 import { historySections } from '../data/historyData';
 import TrustAbout from '../components/home/TrustAbout';
 import FadeIn from '../components/animations/FadeIn';
-import grove from '../assets/img/36.JPG';
-import committee from '../assets/img/44.jpg';
-
-import his1 from "../assets/images/h2.png";
-import his2 from "../assets/images/god.webp";
-import his3 from "../assets/images/g5.jpg";
-import his4 from "../assets/images/g4.webp";
-import his5 from "../assets/images/h2.jpg";
-import his6 from "../assets/images/h3.png";
+import placeImg from '../assets/images/history/temple-hero.webp';
+import legendImg from '../assets/images/history/legend.jpg';
+import growthImg from '../assets/images/history/growth.jpg';
+import kodungallurImg from '../assets/images/history/kodungallur.jpg';
+import kummatiImg from '../assets/images/history/kummati.jpg';
+import sistersImg from '../assets/images/history/sisters.jpg';
+import prathishtaImg from '../assets/images/history/prathishta.jpg';
+import subImg from '../assets/images/history/sub.jpg';
+import adminImg from '../assets/images/history/admin.jpg';
 
 // One image per chapter; odd chapters show it on the left, even chapters on the right.
 const images = {
-  place: '/images/temple-hero.webp',
-  legend: his1,
-  growth: grove,
-  kodungallur: his2,
-  kummati: his3,
-  sisters: his4,
-  prathishta: his5,
-  sub: his6,
-  admin: committee,
+  place: placeImg,
+  legend: legendImg,
+  growth: growthImg,
+  kodungallur: kodungallurImg,
+  kummati: kummatiImg,
+  sisters: sistersImg,
+  prathishta: prathishtaImg,
+  sub: subImg,
+  admin: adminImg,
 };
 const tones = ['gold', 'ivory', 'silver'];
 export default function History() {
